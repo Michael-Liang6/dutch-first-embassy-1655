@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>演讲者隐秘提词台 · 荷兰第一次访华使团（仅显示于个人电脑屏幕）</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+:root {
+  --bg: #0D0A07;
+  --panel: #17120D;
+  --panel-hi: #221A12;
+  --gold: #C9A44C;
+  --gold-l: #E8CC84;
+  --gold-d: #6E582A;
+  --verm: #B23A22;
+  --bone: #FBF6EA;
+  --text: #F2E8D5;
+  --muted: #A99B82;
+  --font-sz: 22px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%; background: var(--bg); color: var(--text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+}
+.layout {
+  display: grid;
+  grid-template-rows: 64px 1fr;
+  height: 100vh;
+}
+header {
+  background: #120D09;
+  border-bottom: 1px solid var(--gold-d);
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.sync-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #4CAF50; box-shadow: 0 0 10px #4CAF50;
+}
+.timer-box {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel); border: 1px solid var(--gold-d);
+  padding: 6px 14px;
+}
+.clock {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 22px; font-weight: 700; color: var(--gold-l);
+}
+button {
+  background: var(--panel-hi); color: var(--gold-l);
+  border: 1px solid var(--gold-d); padding: 7px 13px;
+  font: inherit; font-size: 13.5px; cursor: pointer;
+}
+button:hover { border-color: var(--gold-l); color: var(--bone); }
+button.primary { background: var(--verm); color: var(--bone); border-color: var(--gold-l); font-weight: 600; }
+
+main {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+  min-height: 0;
+}
+.script-pane {
+  background: var(--panel);
+  border: 1px solid var(--gold-d);
+  border-top: 3px solid var(--gold);
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+.script-scroll {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 10px;
+}
+.meta-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px; padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201,164,76,0.25);
+}
+.sec-tag { color: var(--gold); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; }
+.budget-tag {
+  background: rgba(178,58,34,0.22); border: 1px solid var(--verm);
+  color: #FFA590; padding: 2px 10px; font-size: 13px;
+}
+.cue-box {
+  background: rgba(201,164,76,0.12);
+  border-left: 3px solid var(--gold-l);
+  padding: 8px 14px;
+  color: var(--gold-l);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+#script-body {
+  font-size: var(--font-sz);
+  line-height: 1.82;
+  color: var(--bone);
+  white-space: pre-line;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+}
+.src-bar {
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(201,164,76,0.25);
+  font-size: 13.5px; color: var(--muted);
+}
+.src-bar b { color: var(--gold); }
+
+.side-pane {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+.next-card {
+  background: var(--panel);
+  border: 1px solid var(--gold-d);
+  border-left: 4px solid #86A6D2;
+  padding: 16px 18px;
+}
+.drawer-card {
+  background: var(--panel);
+  border: 1px solid var(--gold-d);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.drawer-list {
+  overflow-y: auto;
+  flex: 1;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.jump-item {
+  padding: 8px 10px;
+  border: 1px solid rgba(110,88,42,0.4);
+  background: rgba(13,10,7,0.6);
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.jump-item:hover, .jump-item.active {
+  border-color: var(--gold-l);
+  background: rgba(201,164,76,0.14);
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header>
+    <div class="brand">
+      <span class="sync-dot" id="sync-dot"></span>
+      <div>
+        <div style="font-weight:700;color:var(--bone);font-size:15.5px">演讲者专属双屏提词台</div>
+        <div style="font-size:12px;color:var(--muted)" id="sync-label">将主放映页拖至投影扩展屏并按 F 全屏，本窗留于个人电脑屏幕</div>
+      </div>
+    </div>
+
+    <div class="timer-box">
+      <span style="font-size:12px;color:var(--muted)">总计时 (目标35:00)</span>
+      <span class="clock" id="timer-val">00:00</span>
+      <button type="button" id="btn-timer">开始</button>
+      <button type="button" id="btn-reset">清零</button>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" id="font-dec">A-</button>
+      <button type="button" id="font-inc">A+</button>
+      <button type="button" id="btn-prev">‹ 上一页</button>
+      <span id="page-ind" style="font-family:Palatino,serif;font-size:17px;color:var(--gold-l);padding:0 8px">01 / 41</span>
+      <button type="button" class="primary" id="btn-next">下一页 ›</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="script-pane">
+      <div class="script-scroll">
+        <div class="meta-bar">
+          <span class="sec-tag" id="cur-sec"></span>
+          <span class="budget-tag" id="cur-budget"></span>
+        </div>
+        <h2 id="cur-title" style="font-size:24px;color:var(--gold-l);margin-bottom:12px"></h2>
+        <div class="cue-box" id="cur-cue"></div>
+        <div id="script-body"></div>
+      </div>
+      <div class="src-bar"><b>当页史料速查底牌：</b><span id="cur-src"></span></div>
+    </section>
+
+    <aside class="side-pane">
+      <div class="next-card">
+        <div style="font-size:12px;color:#86A6D2;letter-spacing:.14em;margin-bottom:6px">NEXT SLIDE · 下一页衔接预告</div>
+        <div id="next-title" style="font-size:17px;font-weight:700;color:var(--bone);margin-bottom:6px"></div>
+        <div id="next-cue" style="font-size:13px;color:var(--gold);margin-bottom:6px"></div>
+        <p id="next-preview" style="font-size:13.5px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden"></p>
+      </div>
+
+      <div class="drawer-card">
+        <div style="display:flex;gap:8px">
+          <button type="button" class="primary" id="tab-slides" style="flex:1">41页速跳导航</button>
+          <button type="button" id="tab-q15" style="flex:1">研讨15问备答库</button>
+        </div>
+        <input type="search" id="q-search" placeholder="输入关键词快速检索15问备答（如：汤若望、海禁、八年）..."
+               style="display:none;margin-top:8px;padding:7px 10px;background:#0D0A07;border:1px solid var(--gold-d);color:var(--bone);font-size:13px">
+        <div class="drawer-list" id="drawer-list"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="js/data.js?v=6"></script>
+<script>
+(function(){
+  const D = window.DECK_DATA;
+  const SLIDE_TITLES = [
+    "封面 · 公元1655年至1657年荷兰第一次访华使团释读浅论",
+    "历史悬念 · 二十个月换来两小时逐客令？",
+    "汇报路径 · 三重错位与六大篇章",
+    "六章枢机 · 天文转盘导航",
+    "章节页 II · 历史时空",
+    "往返地理路径 · 2,400公里粤道七段与严冬返程",
+    "跨帝国人物群像 · 三方九组行动者谱系",
+    "关键节点与时间张力 · 二十个月机械时钟",
+    "微观空间切片 · 方志盲区里的吴城镇与战后山河",
+    "时空小结影像 · 荷使初访中国往返全纪（21:9 配音解说版）",
+    "章节页 III · 选文精读（Kops 2002）",
+    "立靶与五幕结构 · 挑战“卫思韩范式”",
+    "结构性动因 · 表1白银警报与郑成功的海上挤压",
+    "明暗双线任务 · 戴罪使节与“海军同盟失踪案”",
+    "紫禁城暗战 · 铸炮师汤若望与礼部四方博弈",
+    "文本侦探 · 顺治“八年一贡”敕谕三版本校勘",
+    "方法论跃升 · 从规范文本到表2实务翻案铁证",
+    "终局洞见与史料盲区 · 中文与 VOC 1220 双断层批判",
+    "因果商榷与细节硬伤 · 连续遗产还是失台倒逼？",
+    "章节页 IV · 史料考证",
+    "一手文本考证 · 四方文献形态与叙事偏角",
+    "经济行为清单 · 使团全周期损益复式账簿",
+    "图像转译实证 · 国博素描与1665铜版画五处改绘",
+    "手稿流变谱系 · 从巴黎手稿到欧洲百年“中国风”",
+    "名家史料偏好 · 卫思韩、包乐史与诸家研究取向",
+    "章节页 V · 历史追问",
+    "追问一（Q01·02·04·11）· 公司国家与双语圣旨合谋",
+    "追问二（Q03·05·08·09）· 藩王变脸、教会温差与海禁令",
+    "追问三（Q06·07·10·13）· 礼单对账与看不见的东亚君主",
+    "追问四（Q12·14·15）· 以武换贸幻灭与清代六次荷使",
+    "追问五 (1/5) · 16世纪葡萄牙亚太商贸与外交网络",
+    "追问五 (2/5) · 16世纪西班牙马尼拉大帆船与赴闽使团",
+    "追问五 (3/5) · 17世纪荷兰VOC东亚海贸与双线朝觐",
+    "追问五 (4/5) · 英国亚太商贸与马戛尔尼/条约港网络",
+    "追问五 (5/5) · 法国使暹罗与印支邮船滇越铁路网络",
+    "十五问全景枢机 · 记忆剧场交互备答殿堂",
+    "章节页 VI · 结语致谢",
+    "历史升华 · 错位的相遇与双向文化镜像",
+    "核心档案与参考文献举要",
+    "全篇知识梳理 · 结构脉络与跨模块联络树状图",
+    "敬请批评指正 · 汇报署名与致谢"
+  ];
+
+  const total = SLIDE_TITLES.length;
+  let cur = Math.max(0, Math.min(total - 1, (parseInt((location.hash || "").slice(1), 10) || 1) - 1));
+  let fontSz = 22;
+  let drawerMode = "slides";
+  let bc = null;
+  try { bc = new BroadcastChannel("theatrum_dutch_embassy_1655"); } catch (_) {}
+
+  function sendCmd(cmd, index) {
+    const payload = { type: "PRESENTER_CMD", cmd, index, ts: Date.now() };
+    if (window.opener && !window.opener.closed) {
+      try { window.opener.postMessage(payload, "*"); } catch (_) {}
+    }
+    if (bc) {
+      try { bc.postMessage(payload); } catch (_) {}
+    }
+    try { localStorage.setItem("theatrum_presenter_cmd", JSON.stringify(payload)); } catch (_) {}
+  }
+
+  function render() {
+    const n = D.notes[cur + 1] || { sec: "", budget: "", cue: "", script: "", sources: "" };
+    document.getElementById("page-ind").textContent = `${String(cur + 1).padStart(2, "0")} / ${total}`;
+    document.getElementById("cur-sec").textContent = n.sec;
+    document.getElementById("cur-budget").textContent = `本页建议用时 ${n.budget}`;
+    document.getElementById("cur-title").textContent = `P${String(cur + 1).padStart(2, "0")} ｜ ${SLIDE_TITLES[cur]}`;
+    document.getElementById("cur-cue").textContent = `【台风与动作提示】${n.cue}`;
+    document.getElementById("script-body").textContent = n.script;
+    document.getElementById("cur-src").textContent = n.sources;
+
+    if (cur + 1 < total) {
+      const nx = D.notes[cur + 2] || {};
+      document.getElementById("next-title").textContent = `P${String(cur + 2).padStart(2, "0")} · ${SLIDE_TITLES[cur + 1]}`;
+      document.getElementById("next-cue").textContent = nx.cue || "";
+      document.getElementById("next-preview").textContent = nx.script || "";
+    } else {
+      document.getElementById("next-title").textContent = "已至最后一页（研讨与点评环节）";
+      document.getElementById("next-cue").textContent = "可切换下方“研讨15问备答库”从容应对现场提问";
+      document.getElementById("next-preview").textContent = "";
+    }
+    renderDrawer();
+  }
+
+  function renderDrawer() {
+    const list = document.getElementById("drawer-list");
+    const qInput = document.getElementById("q-search");
+    if (drawerMode === "slides") {
+      qInput.style.display = "none";
+      list.innerHTML = SLIDE_TITLES.map((t, i) => `
+        <div class="jump-item ${i === cur ? "active" : ""}" data-go="${i}">
+          <b style="color:var(--gold);font-family:Palatino,serif;margin-right:8px">${String(i + 1).padStart(2, "0")}</b>${t}
+        </div>
+      `).join("");
+    } else {
+      qInput.style.display = "block";
+      const kw = (qInput.value || "").trim().toLowerCase();
+      const filtered = D.q15.filter(x => !kw || (x.q + x.ans + x.aftermath + x.cite).toLowerCase().includes(kw));
+      list.innerHTML = filtered.map(x => `
+        <div class="jump-item" style="cursor:default">
+          <div style="color:var(--gold-l);font-weight:700;margin-bottom:4px">${x.no} · ${x.q}</div>
+          <div style="color:var(--text);margin-bottom:4px">${x.ans}</div>
+          <div style="color:#FFA590;font-size:12.5px">后续：${x.aftermath}</div>
+          <div style="color:var(--muted);font-size:12px;margin-top:3px">出处：${x.cite}</div>
+        </div>
+      `).join("");
+    }
+  }
+
+  function goLocalAndRemote(idx) {
+    cur = Math.max(0, Math.min(total - 1, idx));
+    render();
+    sendCmd("goto", cur);
+  }
+
+  document.getElementById("btn-prev").onclick = () => goLocalAndRemote(cur - 1);
+  document.getElementById("btn-next").onclick = () => goLocalAndRemote(cur + 1);
+  document.getElementById("font-inc").onclick = () => { fontSz = Math.min(34, fontSz + 2); document.documentElement.style.setProperty("--font-sz", fontSz + "px"); };
+  document.getElementById("font-dec").onclick = () => { fontSz = Math.max(15, fontSz - 2); document.documentElement.style.setProperty("--font-sz", fontSz + "px"); };
+
+  document.getElementById("tab-slides").onclick = (e) => {
+    drawerMode = "slides";
+    e.target.classList.add("primary");
+    document.getElementById("tab-q15").classList.remove("primary");
+    renderDrawer();
+  };
+  document.getElementById("tab-q15").onclick = (e) => {
+    drawerMode = "q15";
+    e.target.classList.add("primary");
+    document.getElementById("tab-slides").classList.remove("primary");
+    renderDrawer();
+  };
+  document.getElementById("q-search").oninput = renderDrawer;
+
+  document.getElementById("drawer-list").addEventListener("click", (e) => {
+    const item = e.target.closest("[data-go]");
+    if (item) goLocalAndRemote(+item.dataset.go);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "PageDown") {
+      e.preventDefault(); goLocalAndRemote(cur + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+      e.preventDefault(); goLocalAndRemote(cur - 1);
+    }
+  });
+
+  function onSync(data) {
+    if (!data || data.type !== "DECK_SYNC") return;
+    if (typeof data.slideIndex === "number" && data.slideIndex !== cur) {
+      cur = data.slideIndex;
+      render();
+    }
+  }
+  window.addEventListener("message", (e) => onSync(e.data));
+  if (bc) bc.onmessage = (e) => onSync(e.data);
+  window.addEventListener("storage", (e) => {
+    if (e.key === "theatrum_dutch_sync" && e.newValue) {
+      try { onSync(JSON.parse(e.newValue)); } catch (_) {}
+    }
+  });
+
+  // 计时器
+  let sec = 0, running = false, timerId = null;
+  const timerVal = document.getElementById("timer-val");
+  const btnTimer = document.getElementById("btn-timer");
+  function fmt(s) {
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+  btnTimer.onclick = () => {
+    running = !running;
+    btnTimer.textContent = running ? "暂停" : "继续";
+    if (running) {
+      timerId = setInterval(() => {
+        sec++;
+        timerVal.textContent = fmt(sec);
+        if (sec >= 35 * 60) timerVal.style.color = "#FF6E54";
+      }, 1000);
+    } else {
+      clearInterval(timerId);
+    }
+  };
+  document.getElementById("btn-reset").onclick = () => {
+    running = false; clearInterval(timerId); sec = 0;
+    timerVal.textContent = "00:00"; timerVal.style.color = ""; btnTimer.textContent = "开始";
+  };
+
+  render();
+  sendCmd("ping");
+})();
+</script>
+</body>
+</html>
