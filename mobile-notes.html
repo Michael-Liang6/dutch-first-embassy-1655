@@ -24,7 +24,7 @@ main{padding:16px}
 </head>
 <body>
 <header>
-  <span class="pno" id="m-ind">P01 / 41</span>
+  <span class="pno" id="m-ind">P01 / 42</span>
   <div class="tabs">
     <button id="t-slide" class="on">逐页讲稿</button>
     <button id="t-q15">15问速查</button>
@@ -36,11 +36,11 @@ main{padding:16px}
   <select id="m-sel" style="background:#0E0B08;color:#E5C87E;border:1px solid #7E6530;padding:7px;font-size:14px"></select>
   <button id="m-next" class="on">下一页 ›</button>
 </div>
-<script src="js/data.js?v=6"></script>
+<script src="js/data.js?v=10"></script>
 <script>
 (function(){
   const D = window.DECK_DATA;
-  const total = Object.keys(D.notes).length || 39;
+  const total = Object.keys(D.notes).length || 42;
   let idx = 1, mode = "slide";
   const sel = document.getElementById("m-sel");
   for(let i=1;i<=total;i++){

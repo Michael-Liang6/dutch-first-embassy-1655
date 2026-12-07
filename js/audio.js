@@ -1,6 +1,6 @@
 /* ==========================================================================
    THEATRUM HISTORIAE · 演示声学与六章独立采样室内乐 BGM 播控引擎
-   1. 切页与页内音效（SoundFX）：严格维持约 70% 配比（29 / 41 页 = 70.7%），余 30% 静默留白
+   1. 切页与页内音效（SoundFX）：严格维持约 70% 配比（30 / 42 页 = 71.4%），余 30% 静默留白
    2. 背景配乐（BGM）：加载由 SWAM 3 物理建模独奏弦乐/木管、Logic Pro 多层真实采样乐器库、
       Roland SOUND Canvas VA 古乐器与 ValhallaRoom 室内混响独立渲染母带化的 6 首 .m4a 音轨，
       随六大篇章在“舒缓沉思”与“轻快行旅”间平滑交叉淡入淡出（Crossfade），并在播放 P10
@@ -12,7 +12,7 @@
   let noiseBuf = null;
   let sfxMuted = false;
 
-  // ---------------- 一、41 页中精选 29 页配置切页音效（29 / 41 = 70.7% ≈ 70%） ----------------
+  // ---------------- 一、42 页中精选 30 页配置切页音效（30 / 42 = 71.4% ≈ 70%） ----------------
   const SLIDE_SOUND_MAP = {
     1:  "chime",     // P01 封面
     2:  "breeze",    // P02 历史悬念
@@ -52,9 +52,10 @@
     36: "breeze",    // P36 十五问记忆剧场
     37: "chime",     // P37 章节 VI 结语致谢
     38: "breeze",    // P38 双向文化镜像升华
-    // P39 静默（参考文献清单）
-    40: "breeze",    // P40 全篇知识梳理树状联络图
-    41: "chime"      // P41 敬请批评指正（终页）
+    39: "parchment", // P39 Kops (2002) 基准选文四维总结页
+    // P40 静默（参考文献清单）
+    41: "breeze",    // P41 全篇知识梳理树状联络图
+    42: "chime"      // P42 敬请批评指正（终页）
   };
 
   function ensureContext() {
@@ -501,6 +502,6 @@
         readyState: el ? el.readyState : 0
       };
     },
-    coverageInfo: { soundedSlides: Object.keys(SLIDE_SOUND_MAP).length, totalSlides: 41 }
+    coverageInfo: { soundedSlides: Object.keys(SLIDE_SOUND_MAP).length, totalSlides: 42 }
   };
 })();

@@ -51,10 +51,10 @@
         });
       }
 
-      // 2. 三栏 / 四栏 / 卷轴并置阵列：依次阶梯上升落槽
+      // 2. 三栏 / 四栏 / 2x2 矩阵 / 卷轴并置阵列：依次阶梯上升落槽
       const multiGrids = stage.matches(".grid-3, .grid-4")
         ? [stage]
-        : Array.from(stage.querySelectorAll(".grid-3, .grid-4, .collator-scrolls"));
+        : Array.from(stage.querySelectorAll(".grid-3, .grid-4, .kops-quad-grid, .collator-scrolls"));
 
       multiGrids.forEach((g) => {
         Array.from(g.children).forEach((card, idx) => {
@@ -63,13 +63,17 @@
         });
       });
 
-      // 3. 上下分层舞台（如 P02 顶部四指标 + 底部三视角，P23 上谱系 + 下三影响，P32 上总命题 + 下三柱）
+      // 3. 上下分层舞台（如 P02 顶部四指标 + 底部三视角，P23 上谱系 + 下三影响，P38 上总命题 + 下三柱）
       if (!splitRoot && !stage.classList.contains("panel") && stage.children.length === 2 && !stage.classList.contains("collator-wrap")) {
         stage.children[0].classList.add("homing-drop");
-        if (!stage.children[1].matches(".grid-3, .grid-4")) {
+        if (!stage.children[1].matches(".grid-3, .grid-4, .kops-quad-grid")) {
           stage.children[1].classList.add("homing-rise");
           stage.children[1].style.setProperty("--stagger", 2);
         }
+      }
+      const kopsWrap = stage.querySelector(".kops-sum-wrap");
+      if (kopsWrap && kopsWrap.children.length === 2) {
+        kopsWrap.children[0].classList.add("homing-drop");
       }
 
       // 4. 单幅长文本手稿/大表页（如 P11, P24, P29）与校勘书案外壳

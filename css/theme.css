@@ -1219,6 +1219,128 @@ body.awake #bgm-dock { opacity: 0.94; }
 .arch-cell.active .q-no { color: var(--gold-l); }
 .arch-cell .q-short { font-size: 15px; line-height: 1.32; color: var(--parch); font-weight: 600; }
 
+/* ---------------- Kops (2002) 基准选文四维总结页专属样式 ---------------- */
+.kops-sum-wrap {
+  display: grid;
+  grid-template-rows: 76px minmax(0, 1fr);
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+.kops-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 24px;
+  background: rgba(20, 15, 10, 0.90);
+}
+.kops-pills {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.kops-pill {
+  padding: 5px 11px;
+  font-size: 14.5px;
+  border: 1px solid rgba(201, 164, 76, 0.55);
+  background: rgba(201, 164, 76, 0.12);
+  color: var(--gold-l);
+  white-space: nowrap;
+}
+.kops-pill.verm {
+  border-color: rgba(223, 92, 64, 0.65);
+  background: rgba(178, 58, 34, 0.20);
+  color: #FFA692;
+}
+.kops-quad-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+}
+.kops-quad {
+  padding: 15px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+.kops-quad-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(132, 106, 51, 0.36);
+}
+.kops-quad-head h3 {
+  font-size: 22.5px;
+  font-weight: 700;
+  color: var(--bone);
+  letter-spacing: 0.02em;
+}
+.kops-quad-tag {
+  font-size: 14px;
+  color: var(--gold);
+  font-family: var(--serif-la);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.kops-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  background: rgba(28, 21, 15, 0.90);
+  border: 1px solid rgba(132, 106, 51, 0.45);
+}
+.kops-flow span.step {
+  font-size: 15px;
+  color: var(--gold-l);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.kops-flow span.arr {
+  color: var(--gold-d);
+  font-size: 14px;
+}
+.kops-pts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  flex: 1;
+  min-height: 0;
+}
+.kops-pts li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 17.5px;
+  line-height: 1.48;
+  color: var(--parch);
+}
+.kops-pts li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 10px;
+  color: var(--gold);
+}
+.kops-quad.acc-verm .kops-pts li::before { color: #F07B60; }
+.kops-quad.acc-slate .kops-pts li::before { color: var(--slate); }
+.kops-quad.acc-celadon .kops-pts li::before { color: #95D8AE; }
+.kops-pts li b { color: var(--gold-l); font-weight: 600; }
+.kops-quad.acc-verm .kops-pts li b { color: #FFA692; }
+.kops-quad.acc-slate .kops-pts li b { color: #B6D2F5; }
+.kops-quad.acc-celadon .kops-pts li b { color: #A9E4BF; }
+
 /* ---------------- 极简隐式控制栏、总览抽屉与高清灯箱 ---------------- */
 #prog {
   position: fixed; left: 0; bottom: 0; height: 3px;

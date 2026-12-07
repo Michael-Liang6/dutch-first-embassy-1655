@@ -1281,7 +1281,7 @@
     };
   }
 
-  /* ---------------- 12. P40 · 全篇知识梳理树状示意图与模块联络网 ---------------- */
+  /* ---------------- 12. P41 · 全篇知识梳理树状示意图与模块联络网 ---------------- */
   function initKnowledgeTree() {
     const root = document.getElementById("inst-ktree");
     if (!root) return;
@@ -1315,10 +1315,10 @@
           { text: "六次荷使终局与葡西荷英法亚太网", chain: "A" }
         ]
       },
-      { id: "T6", title: "VI · 双向镜像升华", sub: "P37–P41 · 历史定性与余韵", y: 486, page: 37, color: "#78AC92",
+      { id: "T6", title: "VI · 镜像与选文总评", sub: "P37–P42 · Kops总评与余韵", y: 486, page: 37, color: "#78AC92",
         leaves: [
           { text: "纸面朝贡禁令 vs 台面下离岸潜流", chain: "A" },
-          { text: "清初央地裂隙 vs 跨洋教派商战共振", chain: "B" },
+          { text: "Kops 四维总评：结构·立场·双局限", chain: "B" },
           { text: "商业账本失意 vs 东西双向文化镜像", chain: "C" }
         ]
       }
